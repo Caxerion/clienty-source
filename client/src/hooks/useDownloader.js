@@ -18,7 +18,14 @@ export function useDownloader() {
             });
 
             if (!response.ok) {
-                throw new Error('Download failed');
+                let message = 'Download failed';
+                try {
+                    const data = await response.json();
+                    message = data.error || message;
+                } catch {
+                    message = `Server error: ${response.status} ${response.statusText}`;
+                }
+                throw new Error(message);
             }
 
             const blob = await response.blob();
@@ -30,7 +37,6 @@ export function useDownloader() {
 
             setResult({ filename, downloadUrl: downloadUrl1, format, quality });
 
-            //auto trigger
             const a = document.createElement('a');
             a.href = downloadUrl1;
             a.download = filename;
@@ -40,7 +46,7 @@ export function useDownloader() {
             window.URL.revokeObjectURL(downloadUrl1);
         } catch (err) {
             console.error(err);
-            setError('Something went wrong downloading the file.');
+            setError(err.message || 'Something went wrong downloading the file.');
         } finally {
             setLoading(false);
         }

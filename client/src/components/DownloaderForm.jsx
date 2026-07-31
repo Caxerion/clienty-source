@@ -105,7 +105,7 @@ export default function DownloaderForm() {
       </div>
 
       <button className="process-btn" onClick={onSubmit} disabled={loading}>
-        {loading ? 'Processing…' : 'Process declaration →'}
+        {loading ? 'Processing…' : 'Start Download →'}
       </button>
 
       {(validationError || error) && (
