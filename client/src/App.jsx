@@ -18,24 +18,24 @@ export default function App() {
           </button>
 
           <div className={`menu-dropdown ${menuOpen ? 'open' : ''}`}>
-            <button className="menu-item" onClick={() => { setMenuOpen(false); }}>
+            <a href="https://github.com/Caxerion/clienty-source1" target="_blank" rel="noopener noreferrer" className="menu-item" onClick={() => { setMenuOpen(false); }}>
               <i class="fa-brands fa-github"></i> Repository
-            </button>
+            </a>
             <button className="menu-item" onClick={() => { setMenuOpen(false); }}>
-              Option Two
+              <i class="fa-solid fa-sun"></i> Light Mode
             </button>
           </div>
         </div>
       </div>
 
-      <h1>clienty downloader,<br />declare it and fetch.</h1>
+      <h1>clienty downloader</h1>
       <p className="parara">
         Paste a video URL, choose what you want out of it, clienty will fetch convert it from.
       </p>
 
       <DownloaderForm />
 
-      <footer>clienty real convsersation with cli and yt-dlp</footer>
+      <footer>clienty real convsersation with cli-dl and yt-dlp</footer>
     </div>
   );
 }
