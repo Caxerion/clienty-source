@@ -1,9 +1,19 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import DownloaderForm from './components/DownloaderForm'
 import './App.css'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
+
+  useEffect(() => {
+    if (lightMode) {
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.classList.remove('light');
+    }
+  }, [lightMode]);
+
   return (
     <div className="sheet">
       <div className="letterhead">
@@ -21,8 +31,8 @@ export default function App() {
             <a href="https://github.com/Caxerion/clienty-source1" target="_blank" rel="noopener noreferrer" className="menu-item" onClick={() => { setMenuOpen(false); }}>
               <i class="fa-brands fa-github"></i> Repository
             </a>
-            <button className="menu-item" onClick={() => { setMenuOpen(false); }}>
-              <i class="fa-solid fa-sun"></i> Light Mode
+            <button className="menu-item" onClick={() => { setMenuOpen(false); setLightMode(!lightMode); }}>
+              <i class={`fa-solid ${lightMode ? 'fa-moon' : 'fa-sun'}`}></i> {lightMode ? 'Dark Mode' : 'Light Mode'}
             </button>
           </div>
         </div>

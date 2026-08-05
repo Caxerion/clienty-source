@@ -468,3 +468,167 @@ footer{
   body{padding:32px 14px 60px;}
   .stub-bottom{flex-direction:column;align-items:flex-start;}
 }
+
+html.light{
+  --ink:#f3f4f6;
+  --ink-2:#ffffff;
+  --paper:#ffffff;
+  --paper-2:#1B2430;
+  --amber:#d97706;
+  --red:#dc2626;
+  --cream-text:#1B2430;
+  --line:rgba(27,36,48,0.12);
+}
+
+html.light body{
+  background:
+    radial-gradient(circle at 15% 10%, rgba(217,119,6,0.08), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(220,38,38,0.06), transparent 45%),
+    var(--ink);
+}
+
+html.light .sheet{
+  color:var(--cream-text);
+}
+
+html.light .letterhead{
+  border-bottom-color:var(--line);
+}
+
+html.light .mark span{
+  color:var(--cream-text);
+}
+
+html.light .option-btn span{
+  background:var(--cream-text);
+}
+
+html.light .menu-dropdown{
+  background:var(--ink-2);
+  border-color:var(--line);
+}
+
+html.light .menu-item{
+  color:var(--cream-text);
+  border-top-color:var(--line);
+}
+
+html.light .menu-item:hover{
+  color:var(--amber);
+  background:rgba(217,119,6,0.12);
+}
+
+html.light h1{
+  color:var(--cream-text);
+}
+
+html.light .parara{
+  color:var(--cream-text);
+}
+
+html.light .form-card{
+  border-color:var(--line);
+}
+
+html.light .form-card::before{
+  background:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+}
+
+html.light .field-label{
+  color:var(--cream-text);
+}
+
+html.light .url-row{
+  border-color:var(--line);
+}
+
+html.light .url-row input{
+  color:var(--cream-text);
+}
+
+html.light .url-row input::placeholder{
+  color:var(--cream-text);
+  opacity:0.5;
+}
+
+html.light .url-row .src-tag{
+  color:var(--amber);
+  border-left-color:var(--line);
+}
+
+html.light .toggle-pair{
+  border-color:var(--line);
+}
+
+html.light .toggle-pair button{
+  color:var(--cream-text);
+  border-right-color:var(--line);
+}
+
+html.light .toggle-pair button.active{
+  background:rgba(217,119,6,0.12);
+  color:var(--amber);
+}
+
+html.light select{
+  background-color:var(--ink-2);
+  border-color:var(--line);
+  color:var(--cream-text);
+}
+
+html.light .process-btn{
+  color:var(--ink);
+}
+
+html.light .process-btn:hover{
+  background:#f0b357;
+}
+
+html.light .error-msg{
+  color:var(--red);
+}
+
+html.light .stamp-spin{
+  border-color:var(--line);
+  border-top-color:var(--amber);
+}
+
+html.light .stub{
+  background:var(--paper);
+  color:var(--ink);
+}
+
+html.light .stub-eyebrow{
+  color:var(--ink);
+}
+
+html.light .stub-title{
+  color:var(--ink);
+}
+
+html.light .perforation{
+  border-top-color:rgba(27,36,48,0.28);
+}
+
+html.light .perforation::before,
+html.light .perforation::after{
+  background:var(--paper);
+}
+
+html.light .download-btn{
+  background:var(--ink);
+  color:var(--cream-text);
+}
+
+html.light .download-btn:hover{
+  background:#2b3a4c;
+}
+
+html.light .demo-note{
+  color:var(--cream-text);
+  border-left-color:var(--amber);
+}
+
+html.light footer{
+  color:var(--cream-text);
+}
