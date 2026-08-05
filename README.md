@@ -127,4 +127,4 @@ Downloads and converts a video/audio file, returning it as a binary file respons
 
 ## License
 
-This is only  for personal educational project. Not affiliated with YouTube, TikTok, Instagram, or yt-dlp.
+This is only for personal project. Not affiliated with YouTube, TikTok, Instagram, or yt-dlp.
