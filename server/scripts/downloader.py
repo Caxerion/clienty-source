@@ -1,7 +1,9 @@
 import sys
 import yt_dlp
+import os
+import json
 
-def download(url, format_type, quality, output_path):
+def download(url, format_type, quality, output_path, filename_template=''):
     if format_type == "mp3":
         ydl_opts = {
             'format': 'bestaudio/best',
@@ -12,7 +14,7 @@ def download(url, format_type, quality, output_path):
                 'preferredquality': '192',
             }],
         }
-    else:  # for mp4
+    else:
         height = quality.replace('p', '') if quality != 'best' else None
         if height:
             format_str = (
@@ -35,6 +37,14 @@ def download(url, format_type, quality, output_path):
             },
         }
 
+    if filename_template:
+        if os.path.dirname(filename_template):
+            ydl_opts['outtmpl'] = filename_template
+        else:
+            ydl_opts['outtmpl'] = os.path.join(os.path.dirname(output_path), filename_template)
+    else:
+        ydl_opts['outtmpl'] = output_path
+
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         ydl.download([url])
 
@@ -44,4 +54,6 @@ if __name__ == "__main__":
     format_type = sys.argv[2]
     quality = sys.argv[3]
     output_path = sys.argv[4]
-    download(url, format_type, quality, output_path)
+    filename_template = sys.argv[5] if len(sys.argv) > 5 else ''
+
+    download(url, format_type, quality, output_path, filename_template)

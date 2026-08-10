@@ -232,6 +232,28 @@ h1{
 }
 .row .col{flex:1;min-width:180px;}
 
+.filename-row{
+  margin-bottom:26px;
+}
+
+.filename-row input{
+  width:100%;
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:2px;
+  color:var(--cream-text);
+  font-family:'Space Mono', monospace;
+  font-size:12px;
+  padding:10px 10px;
+  outline:none;
+  box-sizing:border-box;
+  margin-top:6px;
+}
+
+.filename-row input::placeholder{color:var(--cream-text);opacity:0.35;}
+
+.filename-row input:focus-visible{outline:2px solid var(--amber);outline-offset:1px;}
+
 .toggle-pair{
   display:flex;
   border:1px solid var(--line);
@@ -631,4 +653,15 @@ html.light .demo-note{
 
 html.light footer{
   color:var(--cream-text);
+}
+
+html.light .filename-row input{
+  background:transparent;
+  border-color:var(--line);
+  color:var(--cream-text);
+}
+
+html.light .filename-row input::placeholder{
+  color:var(--cream-text);
+  opacity:0.5;
 }

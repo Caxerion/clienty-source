@@ -19,6 +19,7 @@ export default function DownloaderForm() {
   const [url, setUrl] = useState('');
   const [format, setFormat] = useState('mp4');
   const [quality, setQuality] = useState('1080p');
+  const [filenameTemplate, setFilenameTemplate] = useState('');
   const [validationError, setValidationError] = useState('');
   const [refNumber, setRefNumber] = useState(() => Math.floor(100000 + Math.random() * 899999));
 
@@ -51,7 +52,7 @@ export default function DownloaderForm() {
       setValidationError("That doesn't look like a valid URL.");
       return;
     }
-    handleDownload(url, format, quality);
+    handleDownload(url, format, quality, filenameTemplate);
   }
 
   return (
@@ -102,6 +103,17 @@ export default function DownloaderForm() {
             ))}
           </select>
         </div>
+      </div>
+
+      <div className="filename-row">
+        <label className="field-label" htmlFor="filename-template">Filename template</label>
+        <input
+          id="filename-template"
+          type="text"
+          placeholder="%(title)s.%(ext)s"
+          value={filenameTemplate}
+          onChange={(e) => setFilenameTemplate(e.target.value)}
+        />
       </div>
 
       <button className="process-btn" onClick={onSubmit} disabled={loading}>

@@ -5,7 +5,7 @@ export function useDownloader() {
     const [error, setError] = useState('');
     const [result, setResult] = useState(null);
 
-    async function handleDownload(url, format, quality) {
+    async function handleDownload(url, format, quality, filenameTemplate = '') {
         setLoading(true);
         setError('');
         setResult(null);
@@ -14,7 +14,7 @@ export function useDownloader() {
             const response = await fetch('/api/download', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url, format, quality }),
+                body: JSON.stringify({ url, format, quality, filenameTemplate }),
             });
 
             if (!response.ok) {

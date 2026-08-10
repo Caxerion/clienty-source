@@ -6,3 +6,5 @@ server/scripts/test2.mp4
 *.part
 .vercel
 .git/
+server/.env
+.env
