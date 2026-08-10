@@ -110,7 +110,7 @@ export default function DownloaderForm() {
         <input
           id="filename-template"
           type="text"
-          placeholder="%(title)s.%(ext)s"
+          placeholder="Your title here"
           value={filenameTemplate}
           onChange={(e) => setFilenameTemplate(e.target.value)}
         />
