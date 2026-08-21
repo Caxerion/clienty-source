@@ -1,6 +1,7 @@
 import sys
 import yt_dlp
 import os
+from yt_dlp.networking.impersonate import ImpersonateTarget
 
 def download(url, format_type, quality, output_path, filename_template=''):
     common_opts = {
@@ -8,6 +9,14 @@ def download(url, format_type, quality, output_path, filename_template=''):
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
         },
         'geo_bypass': True,
+        'impersonate': ImpersonateTarget('chrome'),
+        'retries': 10,
+        'fragment_retries': 10,
+        'skip_unavailable_fragments': False,
+        'extractor_retries': 5,
+        'sleep_interval': 2,
+        'max_sleep_interval': 5,
+        'referer': 'https://www.youtube.com/',
     }
 
     if format_type == "mp3":
