@@ -29,10 +29,10 @@ export default function App() {
 
           <div className={`menu-dropdown ${menuOpen ? 'open' : ''}`}>
             <a href="https://github.com/Caxerion/clienty-source1" target="_blank" rel="noopener noreferrer" className="menu-item" onClick={() => { setMenuOpen(false); }}>
-              <i class="fa-brands fa-github"></i> Source
+              <i className="fa-brands fa-github"></i> Source
             </a>
             <button className="menu-item" onClick={() => { setMenuOpen(false); setLightMode(!lightMode); }}>
-              <i class={`fa-solid ${lightMode ? 'fa-moon' : 'fa-sun'}`}></i> {lightMode ? 'Dark Mode' : 'Light Mode'}
+              <i className={`fa-solid ${lightMode ? 'fa-moon' : 'fa-sun'}`}></i> {lightMode ? 'Dark Mode' : 'Light Mode'}
             </button>
           </div>
         </div>

@@ -1,9 +1,15 @@
 import sys
 import yt_dlp
 import os
-import json
 
 def download(url, format_type, quality, output_path, filename_template=''):
+    common_opts = {
+        'http_headers': {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        },
+        'geo_bypass': True,
+    }
+
     if format_type == "mp3":
         ydl_opts = {
             'format': 'bestaudio/best',
@@ -15,27 +21,21 @@ def download(url, format_type, quality, output_path, filename_template=''):
             }],
         }
     else:
-        height = quality.replace('p', '') if quality != 'best' else None
-        if height:
+        if quality == 'best':
+            format_str = 'bestvideo+bestaudio/best'
+        else:
+            height = quality.replace('p', '')
             format_str = (
-                f'bestvideo[height<={height}][vcodec^=avc1]+bestaudio[ext=m4a]/'
                 f'bestvideo[height<={height}]+bestaudio/'
                 f'best[height<={height}]'
-            )
-        else:
-            format_str = (
-                'bestvideo[vcodec^=avc1]+bestaudio[ext=m4a]/'
-                'bestvideo+bestaudio/'
-                'best'
             )
         ydl_opts = {
             'format': format_str,
             'outtmpl': output_path,
             'merge_output_format': 'mp4',
-            'postprocessor_args': {
-                'FFmpegMerger': ['-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k']
-            },
         }
+
+    ydl_opts.update(common_opts)
 
     if filename_template:
         if os.path.dirname(filename_template):
